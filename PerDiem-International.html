@@ -2298,7 +2298,7 @@ var INTL_COUNTRIES = [
    */
 
     // \u2500\u2500 App version \u2014 update this single variable when bumping the version \u2500\u2500\u2500\u2500\u2500\u2500
-    const APP_VERSION = 'Version 2.2.26';
+    const APP_VERSION = 'Version 2.2.27';
     document.getElementById('app-version').textContent = APP_VERSION; // version display
 
 
@@ -2937,7 +2937,7 @@ var INTL_COUNTRIES = [
         const lCb  = row.querySelector('input[data-meal="lunch"]');
         const dCb  = row.querySelector('input[data-meal="dinner"]');
 
-        let bk, lu, di, mi, daily, bkCell, luCell, diCell;
+        let bk, lu, di, mi, daily, bkCell, luCell, diCell, miCell;
 
         if (isTravel) {
           // FTR rule: cap = exact 75% of full M&IE; provided meals deducted at FULL STANDARD rate.
@@ -2947,11 +2947,12 @@ var INTL_COUNTRIES = [
           const deductDi = dCb.checked  ? rates.standard.dinner    : 0;
           const net      = Math.max(0, cap - deductBk - deductLu - deductDi);
           bk = 0; lu = 0; di = 0;
-          mi    = net;
+          mi    = 0;
           daily = net;
           bkCell = bkCb.checked ? `-${fmtDollar(rates.standard.breakfast)} (Provided)` : '&mdash;';
           luCell = lCb.checked  ? `-${fmtDollar(rates.standard.lunch)} (Provided)`     : '&mdash;';
           diCell = dCb.checked  ? `-${fmtDollar(rates.standard.dinner)} (Provided)`    : '&mdash;';
+          miCell = '&mdash;';
         } else {
           const base = rates.standard;
           bk = bkCb.checked ? 0 : base.breakfast;
@@ -2962,6 +2963,7 @@ var INTL_COUNTRIES = [
           bkCell = bkCb.checked ? `${fmtDollar(0)} (Provided)` : fmtDollar(bk);
           luCell = lCb.checked  ? `${fmtDollar(0)} (Provided)` : fmtDollar(lu);
           diCell = dCb.checked  ? `${fmtDollar(0)} (Provided)` : fmtDollar(di);
+          miCell = fmtDollar(mi);
         }
 
         totals.breakfast += bk;
@@ -2977,7 +2979,7 @@ var INTL_COUNTRIES = [
           <td>${bkCell}</td>
           <td>${luCell}</td>
           <td>${diCell}</td>
-          <td>${fmtDollar(mi)}</td>
+          <td>${miCell}</td>
           <td>${fmtDollar(daily)}</td>
         `;
         tbody.appendChild(tr);
